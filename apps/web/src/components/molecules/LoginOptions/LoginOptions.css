@@ -1,0 +1,4 @@
+.login-options { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.login-options > a { color: #dedede; font-size: 14px; }
+.login-options > a:hover { color: var(--color-accent); }
+.login-options > a:focus-visible { border-radius: 2px; outline: 2px solid var(--color-accent); outline-offset: 3px; }

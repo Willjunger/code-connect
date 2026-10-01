@@ -1,0 +1,21 @@
+{
+  "name": "code-connect",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.6.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter web --filter api dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "build": "pnpm --recursive --filter web --filter api build",
+    "build:web": "pnpm --filter web build",
+    "build:api": "pnpm --filter api build",
+    "lint": "pnpm --recursive --filter web --filter api lint",
+    "lint:web": "pnpm --filter web lint",
+    "lint:api": "pnpm --filter api lint",
+    "test:web": "pnpm --filter web test",
+    "test:api": "pnpm --filter api test",
+    "start:api": "pnpm --filter api start",
+    "preview:web": "pnpm --filter web preview"
+  }
+}

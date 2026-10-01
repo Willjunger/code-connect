@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Prompt', system-ui, sans-serif;
+  color: #f5f5f5;
+  background: #050f13;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --color-background: #050f13;
+  --color-surface: #181d1f;
+  --color-text: #f5f5f5;
+  --color-muted: #a7a7a7;
+  --color-input: #999999;
+  --color-input-text: #202528;
+  --color-accent: #81fe88;
+  --color-accent-hover: #a1ffa6;
+  --color-danger: #ff8f8f;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; background: var(--color-background); }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input { font: inherit; }
+button, a, input, label { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+#root { min-height: 100vh; }
