@@ -1,9 +1,0 @@
-.auth-layout { position: relative; display: grid; min-height: 100vh; place-items: center; overflow: hidden; padding: 64px 24px; background: var(--color-background); }
-.auth-layout__card { position: relative; z-index: 1; display: flex; width: min(994px, 100%); min-height: 746px; align-items: center; gap: 68px; border-radius: 30px; padding: 55px 77px; background: var(--color-surface); }
-.auth-layout__content { display: flex; flex: 1; justify-content: center; }
-.auth-layout__decoration { position: absolute; width: 407px; height: 486px; background: url('/Símbolo.png') center / contain no-repeat; opacity: 0.42; }
-.auth-layout__decoration--top { top: -25px; left: 5.5%; transform: scale(0.78); transform-origin: top left; }
-.auth-layout__decoration--bottom { right: 3%; bottom: -120px; }
-@media (max-width: 1050px) { .auth-layout__card { gap: 42px; padding: 44px; } }
-@media (max-width: 860px) { .auth-layout { padding: 40px 24px; } .auth-layout__card { width: min(620px, 100%); min-height: 0; flex-direction: column; align-items: stretch; gap: 0; overflow: hidden; padding: 0; } .auth-layout__content { padding: 44px; } }
-@media (max-width: 680px) { .auth-layout { align-items: start; padding: 20px 14px; overflow: visible; } .auth-layout__card { border-radius: 20px; } .auth-layout__content { padding: 30px 22px 36px; } .auth-layout__decoration { display: none; } }

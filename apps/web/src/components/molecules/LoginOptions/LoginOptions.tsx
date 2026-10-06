@@ -1,6 +1,27 @@
 import { Checkbox } from '../../atoms/Checkbox/Checkbox'
-import './LoginOptions.css'
 
-export function LoginOptions({ forgotPasswordHref }: { forgotPasswordHref: string }) {
-  return <div className="login-options"><Checkbox id="remember-me" label="Lembrar-me" name="rememberMe" /><a href={forgotPasswordHref}>Esqueci a senha</a></div>
+type LoginOptionsProps = {
+  forgotPasswordHref: string
+  rememberMe: boolean
+  onRememberMeChange: (checked: boolean) => void
+}
+
+export function LoginOptions({ forgotPasswordHref, rememberMe, onRememberMeChange }: LoginOptionsProps) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <Checkbox
+        id="login-remember-me"
+        label="Lembrar-me"
+        name="rememberMe"
+        checked={rememberMe}
+        onChange={(event) => onRememberMeChange(event.target.checked)}
+      />
+      <a
+        className="text-center text-sm leading-normal text-foreground hover:text-accent focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
+        href={forgotPasswordHref}
+      >
+        Esqueci a senha
+      </a>
+    </div>
+  )
 }

@@ -1,9 +1,20 @@
 import type { InputHTMLAttributes } from 'react'
-import './FormField.css'
 
 type FormFieldProps = InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }
 
 export function FormField({ id, label, error, className = '', ...props }: FormFieldProps) {
   const errorId = error ? `${id}-error` : undefined
-  return <div className={`form-field ${className}`.trim()}><label className="form-field__label" htmlFor={id}>{label}</label><input className="form-field__input" id={id} aria-invalid={Boolean(error)} aria-describedby={errorId} {...props} />{error && <span className="form-field__error" id={errorId} role="alert">{error}</span>}</div>
+  return (
+    <div className={`grid gap-2 ${className}`.trim()}>
+      <label className="text-lg leading-normal text-foreground" htmlFor={id}>{label}</label>
+      <input
+        className="min-h-[39px] w-full rounded border-2 border-transparent bg-muted px-3.5 py-1.5 text-sm leading-normal text-surface outline-none placeholder:text-surface placeholder:opacity-100 focus:border-accent focus:ring-2 focus:ring-accent/20 aria-invalid:border-danger aria-invalid:focus:border-danger"
+        id={id}
+        aria-invalid={Boolean(error)}
+        aria-describedby={errorId}
+        {...props}
+      />
+      {error && <span className="text-xs leading-tight text-danger" id={errorId} role="alert">{error}</span>}
+    </div>
+  )
 }

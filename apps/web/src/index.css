@@ -1,27 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
 
-:root {
-  font-family: 'Prompt', system-ui, sans-serif;
-  color: #f5f5f5;
-  background: #050f13;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  --color-background: #050f13;
-  --color-surface: #181d1f;
-  --color-text: #f5f5f5;
-  --color-muted: #a7a7a7;
-  --color-input: #999999;
-  --color-input-text: #202528;
-  --color-accent: #81fe88;
-  --color-accent-hover: #a1ffa6;
-  --color-danger: #ff8f8f;
+@theme {
+  --font-prompt: 'Prompt', system-ui, sans-serif;
+  --color-canvas: #00090E;
+  --color-surface: #171D1F;
+  --color-foreground: #E1E1E1;
+  --color-muted: #888888;
+  --color-accent: #81FE88;
+  --color-accent-hover: #A1FFA6;
+  --color-accent-foreground: #132E35;
+  --color-danger: #FF8F8F;
 }
 
-* { box-sizing: border-box; }
-html { min-width: 320px; min-height: 100%; background: var(--color-background); }
-body { min-width: 320px; min-height: 100vh; margin: 0; }
-button, input { font: inherit; }
-button, a, input, label { -webkit-tap-highlight-color: transparent; }
-a { color: inherit; }
-#root { min-height: 100vh; }
+@layer base {
+  html {
+    @apply min-h-full min-w-80 bg-canvas;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply m-0 min-h-screen min-w-80 bg-canvas font-prompt text-foreground antialiased;
+  }
+
+  button,
+  a,
+  input,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}

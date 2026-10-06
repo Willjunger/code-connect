@@ -1,3 +1,0 @@
-.auth-banner { display: block; width: 407px; max-width: 46%; height: 636px; object-fit: cover; }
-@media (max-width: 860px) { .auth-banner { width: 100%; max-width: none; height: 260px; object-position: center 34%; } }
-@media (max-width: 680px) { .auth-banner { height: 180px; } }

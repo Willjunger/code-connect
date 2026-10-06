@@ -1,0 +1,7 @@
+# Code Connect
+
+> Interface de autenticação da plataforma Code Connect.
+
+## Acesso
+
+- [Entrar ou criar uma conta](/): acesse a interface de login e cadastro.
