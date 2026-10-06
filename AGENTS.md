@@ -26,6 +26,13 @@ Use TypeScript, two-space indentation, and single quotes. Run `pnpm --filter api
 
 Use Tailwind CSS utilities. Prefer design tokens and reusable variants over arbitrary values or duplicated utilities. Reserve global CSS for setup, tokens, and resets.
 
+### Frontend Color and Type Scale
+
+- Treat the Tailwind theme in `apps/web/src/index.css` as the single source of truth for project colors. The current palette is `canvas` (`#00090E`), `surface` (`#171D1F`), `foreground` (`#E1E1E1`), `muted` (`#888888`), `accent` (`#81FE88`), `accent-hover` (`#A1FFA6`), `accent-foreground` (`#132E35`), and `danger` (`#FF8F8F`).
+- Consume colors through semantic Tailwind utilities such as `bg-canvas`, `text-foreground`, and `border-accent`. Do not use raw hexadecimal, RGB, or HSL values in component classes, inline styles, or component-level CSS. Add any new project color to the Tailwind theme before using it.
+- Use the closest token from Tailwind's default font-size scale, such as `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, or `text-3xl`. Do not introduce arbitrary font sizes such as `text-[15px]` or component-level `font-size` declarations.
+- Keep arbitrary values for non-typographic measurements only when an exact design constraint cannot be represented by a suitable Tailwind token; otherwise prefer the closest spacing, sizing, radius, and breakpoint utility.
+
 ## API Design
 
 Keep the backend resource-oriented and REST-compliant. Use plural URL nouns (`/users/:id`), standard methods, and accurate status codes. Requests must be stateless. Validate inputs with DTOs, do not expose persistence models, and return consistent JSON errors. Put filtering, sorting, and pagination in query parameters. Avoid verbs in routes; model non-CRUD operations as sub-resources.
