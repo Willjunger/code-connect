@@ -1,5 +1,11 @@
+import { cva } from 'class-variance-authority'
 import { useState } from 'react'
-import { FormField } from '../../atoms/FormField/FormField'
+import { FormField } from '../FormField/FormField'
+
+const passwordFieldVariants = cva('relative', {
+  variants: { toggle: { true: '[&_input]:pr-[70px]', false: '' } },
+  defaultVariants: { toggle: true },
+})
 
 type PasswordFieldProps = {
   id?: string
@@ -26,7 +32,7 @@ export function PasswordField({
 }: PasswordFieldProps) {
   const [visible, setVisible] = useState(false)
   return (
-    <div className={`relative${showVisibilityToggle ? ' [&_input]:pr-[70px]' : ''}`}>
+    <div className={passwordFieldVariants({ toggle: showVisibilityToggle })}>
       <FormField
         id={id}
         name={name}

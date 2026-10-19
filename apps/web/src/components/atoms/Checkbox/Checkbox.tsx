@@ -5,7 +5,7 @@ type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { lab
 export function Checkbox({ id, label, ...props }: CheckboxProps) {
   return (
     <label className="inline-flex cursor-pointer items-center gap-2 text-sm leading-normal text-muted">
-      <input className="peer sr-only" id={id} type="checkbox" aria-label={label} {...props} />
+      <input className="peer sr-only" id={id} type="checkbox" {...props} />
       <span
         className="grid size-6 shrink-0 place-items-center rounded border-2 border-muted text-transparent peer-checked:text-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
         aria-hidden="true"

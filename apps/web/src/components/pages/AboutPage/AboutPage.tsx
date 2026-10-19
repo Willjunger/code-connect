@@ -1,0 +1,10 @@
+export function AboutPage() {
+  return <article className="flex flex-col gap-10 text-base leading-relaxed text-foreground">
+    <img src="/feed-assets/about-1.png" alt="Arte digital verde que representa colaboração e tecnologia" className="h-96 w-full rounded-lg object-cover" />
+    <header className="text-center"><h1 className="m-0 text-3xl font-semibold text-accent">Bem-Vindo ao CodeConnect!</h1><p className="m-0 mt-2 text-2xl font-semibold text-soft">Onde a comunidade e o código se unem!</p></header>
+    <p className="m-0">No coração da revolução digital está a colaboração. CodeConnect nasceu da visão de criar um espaço onde desenvolvedores, programadores e entusiastas da tecnologia podem se conectar, aprender e colaborar de maneira inigualável. Somos uma comunidade global apaixonada por código e estamos comprometidos em oferecer um ambiente inclusivo e inspirador para todos os níveis de habilidade.</p>
+    <section className="grid items-center gap-8 md:grid-cols-2"><div><h2 className="mt-0 text-xl font-semibold text-soft">Nossa Missão</h2><p>Na CodeConnect, acreditamos que a colaboração é a essência da inovação. Nossa missão é fornecer uma plataforma onde as mentes criativas podem se unir, compartilhar conhecimento e desenvolver projetos extraordinários. Quer você seja um novato ansioso para aprender ou um veterano experiente, encontrará aqui um lugar para suas aspirações tecnológicas.</p></div><img src="/feed-assets/about-2.png" alt="Pessoa programando em um ambiente iluminado por telas verdes" className="h-96 w-full rounded-lg object-cover md:h-80" /></section>
+    <section><h2 className="mt-0 text-xl font-semibold text-soft">Junte-se a Nós!</h2><p>Estamos animados para ter você conosco nesta jornada. Junte-se à nossa comunidade e descubra o poder da colaboração no mundo do código.</p></section>
+    <p className="flex items-center gap-4 text-xl text-muted"><img src="/Símbolo.png" alt="" className="size-14 object-contain" />Juntos, vamos transformar ideias em inovações e moldar o futuro digital.</p>
+  </article>
+}

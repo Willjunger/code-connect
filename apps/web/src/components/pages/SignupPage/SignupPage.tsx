@@ -1,4 +1,4 @@
-import { SignupForm } from '../../organisms/SignupForm/SignupForm'
+import { SignupForm, type SignupCredentials } from '../../organisms/SignupForm/SignupForm'
 import { AuthLayout } from '../../templates/AuthLayout/AuthLayout'
 
 const signupConfig = {
@@ -11,13 +11,15 @@ const signupConfig = {
     alt: 'Pessoa usando a plataforma Code Connect durante o cadastro',
   },
   loginHref: '#login',
-  socialProviders: [
-    { label: 'Github', href: '#github', iconSrc: '/Github.png', iconWidth: 33, iconHeight: 32 },
-    { label: 'Gmail', href: '#google', iconSrc: '/Google.png', iconWidth: 28, iconHeight: 28 },
-  ],
 }
 
-export function SignupPage() {
+type SignupPageProps = {
+  pending?: boolean
+  error?: string | null
+  onSubmit?: (credentials: SignupCredentials) => void | Promise<void>
+}
+
+export function SignupPage({ pending, error, onSubmit }: SignupPageProps) {
   return (
     <AuthLayout
       bannerSources={signupConfig.banner.sources}
@@ -26,7 +28,9 @@ export function SignupPage() {
     >
       <SignupForm
         loginHref={signupConfig.loginHref}
-        socialProviders={signupConfig.socialProviders}
+        pending={pending}
+        error={error}
+        onSubmit={onSubmit}
       />
     </AuthLayout>
   )

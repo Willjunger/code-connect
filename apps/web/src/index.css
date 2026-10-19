@@ -2,6 +2,7 @@
 
 @theme {
   --font-prompt: 'Prompt', system-ui, sans-serif;
+  --font-material-icons: 'Material Icons';
   --color-canvas: #00090E;
   --color-surface: #171D1F;
   --color-foreground: #E1E1E1;
@@ -10,6 +11,7 @@
   --color-accent-hover: #A1FFA6;
   --color-accent-foreground: #132E35;
   --color-danger: #FF8F8F;
+  --color-soft: #BCBCBC;
 }
 
 @layer base {

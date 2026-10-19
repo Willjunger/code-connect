@@ -1,4 +1,4 @@
-import { LoginForm } from '../../organisms/LoginForm/LoginForm'
+import { LoginForm, type LoginCredentials } from '../../organisms/LoginForm/LoginForm'
 import { AuthLayout } from '../../templates/AuthLayout/AuthLayout'
 
 const loginConfig = {
@@ -10,15 +10,17 @@ const loginConfig = {
     },
     alt: 'Pessoa usando a plataforma Code Connect',
   },
-  forgotPasswordHref: '#recuperar-senha',
   signupHref: '#cadastro',
-  socialProviders: [
-    { label: 'Github', href: '#github', iconSrc: '/Github.png', iconWidth: 33, iconHeight: 32 },
-    { label: 'Gmail', href: '#google', iconSrc: '/Google.png', iconWidth: 28, iconHeight: 28 },
-  ],
 }
 
-export function LoginPage() {
+type LoginPageProps = {
+  pending?: boolean
+  error?: string | null
+  notice?: string | null
+  onSubmit?: (credentials: LoginCredentials) => void | Promise<void>
+}
+
+export function LoginPage({ pending, error, notice, onSubmit }: LoginPageProps) {
   return (
     <AuthLayout
       bannerSources={loginConfig.banner.sources}
@@ -26,9 +28,11 @@ export function LoginPage() {
       ariaLabel="Acesso à plataforma"
     >
       <LoginForm
-        forgotPasswordHref={loginConfig.forgotPasswordHref}
         signupHref={loginConfig.signupHref}
-        socialProviders={loginConfig.socialProviders}
+        pending={pending}
+        error={error}
+        notice={notice}
+        onSubmit={onSubmit}
       />
     </AuthLayout>
   )

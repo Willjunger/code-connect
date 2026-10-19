@@ -1,124 +1,50 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Code Connect API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API NestJS para cadastro, login e publicações. Os dados são persistidos em PostgreSQL com Drizzle ORM.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Configuração
 
-## Description
+Na raiz do repositório, inicie o PostgreSQL com `docker compose up -d postgres`. O serviço usa PostgreSQL 17, expõe a porta `5432` por padrão e guarda os dados no volume nomeado `postgres_data`. `docker compose down` mantém o volume; `docker compose down -v` o remove. O banco separado `code_connect_test` é criado apenas na primeira inicialização de um volume vazio.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+Copie `.env.example` para `.env` nesta pasta. O `DATABASE_URL` do exemplo corresponde às credenciais locais padrão do Compose; ajuste-o se configurar `POSTGRES_USER`, `POSTGRES_PASSWORD` ou `POSTGRES_PORT` na raiz. Configure `TEST_DATABASE_URL` para o banco separado de testes. Preencha `JWT_SECRET` com um valor aleatório e privado. Por exemplo, gere um segredo com:
 
 ```bash
-$ pnpm install
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-## Compile and run the project
+A API não inicia se `JWT_SECRET` ou `DATABASE_URL` estiver ausente ou vazio. Ainda na raiz, aplique a migração inicial com `pnpm --filter api db:migrate`, então use `pnpm dev:api` para iniciar o servidor em `http://localhost:3000` (ou na porta definida por `PORT`). A documentação interativa fica em `/docs`, e o documento OpenAPI em `/docs-json`.
 
-```bash
-# development
-$ pnpm run start
+O frontend usa `http://localhost:3000` como URL padrão da API; defina `VITE_API_URL` no ambiente do Vite para outra URL. A API permite requisições da origem `http://localhost:5173` por padrão; configure `WEB_ORIGIN` na API quando o frontend usar outra origem.
 
-# watch mode
-$ pnpm run start:dev
+Após alterar o esquema em `src/db/schema.ts`, gere uma migração versionada com `pnpm --filter api db:generate` e aplique-a com `pnpm --filter api db:migrate`. Migrações não são aplicadas automaticamente ao iniciar a API.
 
-# production mode
-$ pnpm run start:prod
-```
+Para carregar seis publicações de exemplo, execute `pnpm --filter api db:seed` após as migrações. O comando é idempotente e não roda automaticamente. As imagens enviadas e as imagens do seed ficam em `apps/api/uploads/` por padrão; configure `UPLOAD_DIR` para outro diretório persistente quando necessário. O diretório de uploads não deve ser versionado.
 
-## Run tests
+## Escolha do ORM
 
-```bash
-# unit tests
-$ pnpm run test
+O [Drizzle ORM](https://orm.drizzle.team/docs/overview) mantém o esquema e as consultas tipados em TypeScript, gera migrações SQL versionadas e se integra ao ciclo de vida do NestJS com [`@nestjs/drizzle`](https://docs.nestjs.com/data/drizzle). Dispensa entidades adicionais e geração de cliente. Também foram considerados [TypeORM](https://docs.nestjs.com/data/typeorm), com integração madura ao NestJS mas mais configuração de entidades e repositórios, e [Prisma](https://www.prisma.io/docs/guides/v7/frameworks/nestjs), com cliente tipado mas uma etapa adicional de geração e configuração do adaptador PostgreSQL.
 
-# e2e tests
-$ pnpm run test:e2e
+## Endpoints
 
-# test coverage
-$ pnpm run test:cov
-```
+| Método e caminho | Entrada | Resposta |
+| --- | --- | --- |
+| `POST /users` | `{ "name": "Ana Silva", "email": "ana@example.com", "password": "senha-segura" }` | `201` `{ "id": "...", "name": "Ana Silva", "email": "ana@example.com" }` |
+| `POST /auth/login` | `{ "email": "ana@example.com", "password": "senha-segura" }` | `200` `{ "access_token": "..." }` |
+| `GET /users/me` | Header `Authorization: Bearer <access_token>` | `200` com `id`, `name` e `email` |
+| `GET /users/:id` | Perfil público | `200` com nome, identificador, bio, avatar e total de projetos |
+| `GET /posts` | `q`, `tag` repetível, `sort=recent\|popular`, `page`, `pageSize`, `authorId`, `likedBy` | Página `{ items, total, page, pageSize }` |
+| `GET /posts/:id` | ID do post | Post público com autor, contadores e estado de curtida quando há sessão |
+| `POST /posts` | Bearer; multipart com `title`, `description`, `code` opcional, `tags` como JSON e `thumbnail` opcional | `201` com o post criado |
+| `PUT /posts/:id/likes/me` / `DELETE /posts/:id/likes/me` | Bearer | `200` com o post e a contagem atualizada |
+| `GET /posts/:id/comments` | ID do post | Comentários com `parentId` para respostas |
+| `POST /posts/:id/comments` | Bearer; `{ "body": "...", "parentId": "..." }` (`parentId` opcional) | `201` com o comentário |
+| `GET /tags` | — | Tags distintas dos posts |
+| `GET /uploads/:filename` | Nome retornado na URL da imagem | Imagem pública |
 
-## Deployment
+O email é normalizado para letras minúsculas e não pode ser duplicado. A senha precisa ter ao menos oito caracteres e é armazenada apenas como hash. O token dura uma hora. Login com credenciais incorretas e acesso com token inválido retornam `401`.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+A busca em `q` roda no PostgreSQL sobre título, descrição e código, com índice GIN e configuração de português. Tags são filtros adicionais. Publicações podem ter até oito tags, e uploads aceitam JPEG, PNG ou WebP de até 5 MB. Comentários aceitam respostas diretas em um nível.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Verificação
 
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project:
-
-```bash
-$ pnpm install @nestjs/observe
-```
-
-Then follow the [setup guide](https://docs.nestjs.com/observability/overview) - it takes a single import and an app key.
-
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Na raiz do repositório, execute `pnpm test:api` e `pnpm --filter api test:e2e`. A suíte e2e aplica as migrações no banco `code_connect_test` e limpa os dados entre os casos; ela recusa uma URL cujo nome do banco não termine em `_test`.

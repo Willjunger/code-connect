@@ -1,31 +1,38 @@
 import { useState, type FormEvent } from 'react'
 import { Button } from '../../atoms/Button/Button'
-import { FormField } from '../../atoms/FormField/FormField'
+import { FormField } from '../../molecules/FormField/FormField'
 import { AuthSwitchLink } from '../../molecules/AuthSwitchLink/AuthSwitchLink'
 import { LoginOptions } from '../../molecules/LoginOptions/LoginOptions'
 import { PasswordField } from '../../molecules/PasswordField/PasswordField'
-import { SocialLogin, type SocialProvider } from '../../molecules/SocialLogin/SocialLogin'
 
-export type LoginCredentials = { identity: string; password: string; rememberMe: boolean }
-type LoginFormProps = { forgotPasswordHref: string; signupHref: string; socialProviders: SocialProvider[]; onSubmit?: (credentials: LoginCredentials) => void }
+export type LoginCredentials = { email: string; password: string; rememberMe: boolean }
+type LoginFormProps = {
+  signupHref: string
+  pending?: boolean
+  error?: string | null
+  notice?: string | null
+  onSubmit?: (credentials: LoginCredentials) => void | Promise<void>
+}
 
-export function LoginForm({ forgotPasswordHref, signupHref, socialProviders, onSubmit }: LoginFormProps) {
-  const [identity, setIdentity] = useState('')
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export function LoginForm({ signupHref, pending = false, error, notice, onSubmit }: LoginFormProps) {
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [rememberMe, setRememberMe] = useState(true)
-  const [errors, setErrors] = useState<Partial<LoginCredentials>>({})
-  const [submitted, setSubmitted] = useState(false)
+  const [errors, setErrors] = useState<Partial<Record<'email' | 'password', string>>>({})
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const nextErrors: Partial<LoginCredentials> = {}
-    if (!identity.trim()) nextErrors.identity = 'Informe seu email ou usuário.'
+    if (pending) return
+    const normalizedEmail = email.trim().toLowerCase()
+    const nextErrors: Partial<Record<'email' | 'password', string>> = {}
+    if (!normalizedEmail) nextErrors.email = 'Informe seu email.'
+    else if (!emailPattern.test(normalizedEmail)) nextErrors.email = 'Informe um email válido.'
     if (!password) nextErrors.password = 'Informe sua senha.'
     setErrors(nextErrors)
-    setSubmitted(false)
     if (Object.keys(nextErrors).length === 0) {
-      onSubmit?.({ identity: identity.trim(), password, rememberMe })
-      setSubmitted(true)
+      void onSubmit?.({ email: normalizedEmail, password, rememberMe })
     }
   }
 
@@ -40,14 +47,15 @@ export function LoginForm({ forgotPasswordHref, signupHref, socialProviders, onS
             </header>
             <div className="grid gap-4">
               <FormField
-                id="identity"
-                label="Email ou usuário"
-                name="identity"
-                autoComplete="username"
-                placeholder="usuario123"
-                value={identity}
-                error={errors.identity}
-                onChange={(event) => setIdentity(event.target.value)}
+                id="email"
+                label="Email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="Digite seu email"
+                value={email}
+                error={errors.email}
+                onChange={(event) => setEmail(event.target.value)}
               />
               <PasswordField
                 value={password}
@@ -57,20 +65,15 @@ export function LoginForm({ forgotPasswordHref, signupHref, socialProviders, onS
                 onChange={setPassword}
               />
               <LoginOptions
-                forgotPasswordHref={forgotPasswordHref}
                 rememberMe={rememberMe}
                 onRememberMeChange={setRememberMe}
               />
             </div>
           </div>
-          <Button className="max-w-[318px] max-[1050px]:max-w-none" type="submit">Login</Button>
-          {submitted && (
-            <p className="-mt-5 w-full max-w-[318px] text-center text-xs text-accent max-[1050px]:max-w-none" role="status">
-              Dados validados com sucesso.
-            </p>
-          )}
+          <Button className="max-w-[318px] max-[1050px]:max-w-none" type="submit" disabled={pending}>{pending ? 'Entrando...' : 'Login'}</Button>
+          {error && <p className="-mt-5 text-center text-sm text-danger" role="alert">{error}</p>}
+          {notice && <p className="-mt-5 text-center text-sm text-accent" role="status">{notice}</p>}
         </form>
-        <SocialLogin providers={socialProviders} />
       </div>
       <AuthSwitchLink
         prompt="Ainda não tem conta?"

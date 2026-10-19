@@ -4,7 +4,9 @@ node_modules/
 # Build and test output
 dist/
 coverage/
+apps/api/uploads/
 playwright-report/
+.playwright-mcp/
 test-results/
 *.tsbuildinfo
 

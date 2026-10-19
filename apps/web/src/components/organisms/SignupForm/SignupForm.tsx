@@ -1,10 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Checkbox } from '../../atoms/Checkbox/Checkbox'
-import { FormField } from '../../atoms/FormField/FormField'
+import { FormField } from '../../molecules/FormField/FormField'
 import { AuthSwitchLink } from '../../molecules/AuthSwitchLink/AuthSwitchLink'
 import { PasswordField } from '../../molecules/PasswordField/PasswordField'
-import { SocialLogin, type SocialProvider } from '../../molecules/SocialLogin/SocialLogin'
 
 export type SignupCredentials = {
   name: string
@@ -15,39 +14,39 @@ export type SignupCredentials = {
 
 type SignupFormProps = {
   loginHref: string
-  socialProviders: SocialProvider[]
-  onSubmit?: (credentials: SignupCredentials) => void
+  pending?: boolean
+  error?: string | null
+  onSubmit?: (credentials: SignupCredentials) => void | Promise<void>
 }
 
 type SignupErrors = Partial<Record<'name' | 'email' | 'password', string>>
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function SignupForm({ loginHref, socialProviders, onSubmit }: SignupFormProps) {
+export function SignupForm({ loginHref, pending = false, error, onSubmit }: SignupFormProps) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [rememberMe, setRememberMe] = useState(true)
   const [errors, setErrors] = useState<SignupErrors>({})
-  const [submitted, setSubmitted] = useState(false)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (pending) return
     const normalizedName = name.trim()
-    const normalizedEmail = email.trim()
+    const normalizedEmail = email.trim().toLowerCase()
     const nextErrors: SignupErrors = {}
 
     if (!normalizedName) nextErrors.name = 'Informe seu nome completo.'
     if (!normalizedEmail) nextErrors.email = 'Informe seu email.'
     else if (!emailPattern.test(normalizedEmail)) nextErrors.email = 'Informe um email válido.'
     if (!password) nextErrors.password = 'Informe sua senha.'
+    else if (password.length < 8 || !/\S/.test(password)) nextErrors.password = 'Use ao menos 8 caracteres e um caractere não vazio.'
 
     setErrors(nextErrors)
-    setSubmitted(false)
 
     if (Object.keys(nextErrors).length === 0) {
-      onSubmit?.({ name: normalizedName, email: normalizedEmail, password, rememberMe })
-      setSubmitted(true)
+      void onSubmit?.({ name: normalizedName, email: normalizedEmail, password, rememberMe })
     }
   }
 
@@ -101,14 +100,9 @@ export function SignupForm({ loginHref, socialProviders, onSubmit }: SignupFormP
               />
             </div>
           </div>
-          <Button type="submit">Cadastrar</Button>
-          {submitted && (
-            <p className="-mt-5 text-center text-xs text-accent" role="status">
-              Dados de cadastro validados com sucesso.
-            </p>
-          )}
+          <Button type="submit" disabled={pending}>{pending ? 'Cadastrando...' : 'Cadastrar'}</Button>
+          {error && <p className="-mt-5 text-center text-sm text-danger" role="alert">{error}</p>}
         </form>
-        <SocialLogin providers={socialProviders} ariaLabel="Outras opções de cadastro" />
       </div>
       <AuthSwitchLink
         prompt="Já tem conta?"

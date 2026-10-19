@@ -8,5 +8,6 @@ describe('SignupPage', () => {
     expect(screen.getByRole('region', { name: 'Cadastro na plataforma' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Pessoa usando a plataforma Code Connect durante o cadastro' })).toHaveAttribute('src', '/auth-signup-desktop.webp')
     expect(screen.getByRole('heading', { name: 'Cadastro' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Gmail|Github/ })).not.toBeInTheDocument()
   })
 })
